@@ -1,0 +1,1 @@
+把你的头像图片放到这个文件夹，例如 avatar.jpg，然后在 assets/js/data.js 中设置 avatar: "assets/img/avatar.jpg"。

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的个人档案</title>
+  <meta name="description" content="一个用于整理个人笔记、文件和零散想法的静态网站。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="avatar" id="avatar">档</span>
+          <span class="brand-text">
+            <strong id="profileName">MY ARCHIVE</strong>
+            <small id="profileSubtitle">个人笔记与文件整理</small>
+          </span>
+        </a>
+
+        <nav class="top-nav" aria-label="主导航">
+          <a href="#top">首页</a>
+          <a href="#repoNotesBlock">笔记</a>
+          <a href="#filesBlock">文件</a>
+          <a href="#localNotesBlock">随手记</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题">深色模式</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <section class="hero">
+        <div class="hero-avatar" id="heroAvatar" aria-hidden="true">档</div>
+        <h1 id="heroTitle">你好，我是我的名字</h1>
+        <p class="hero-role" id="heroRole">个人笔记与文件整理</p>
+        <p class="hero-desc" id="heroDesc">这里可以作为你的个人文件索引、笔记入口和资料归档页。所有内容都保存在网站源码中，部署到 GitHub Pages 后即可通过网址访问。</p>
+      </section>
+
+      <section class="quick-grid" aria-label="快捷入口">
+        <a class="quick-card" href="#repoNotesBlock" data-quick-filter="notes">
+          <div class="quick-cover cover-notes">
+            <svg viewBox="0 0 240 180" role="img" aria-label="笔记封面">
+              <ellipse cx="120" cy="151" rx="72" ry="12" fill="#7f2d43" opacity="0.12"/>
+              <path d="M96 84 C82 64 78 49 87 42" fill="none" stroke="#7a2e3a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M132 84 C146 64 150 49 141 42" fill="none" stroke="#7a2e3a" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="92" cy="108" r="29" fill="#ef476f"/>
+              <circle cx="133" cy="111" r="31" fill="#e63946"/>
+              <circle cx="82" cy="98" r="8" fill="#ffffff" opacity="0.28"/>
+              <circle cx="122" cy="100" r="9" fill="#ffffff" opacity="0.22"/>
+            </svg>
+            <span class="quick-label">仓库笔记</span>
+          </div>
+        </a>
+
+        <a class="quick-card" href="#filesBlock" data-quick-filter="files">
+          <div class="quick-cover cover-files">
+            <svg viewBox="0 0 240 180" role="img" aria-label="文件封面">
+              <ellipse cx="120" cy="151" rx="62" ry="11" fill="#1d5f86" opacity="0.13"/>
+              <rect x="84" y="35" width="72" height="112" rx="16" fill="#ffffff"/>
+              <rect x="98" y="55" width="44" height="9" rx="4.5" fill="#b9e3f7"/>
+              <rect x="98" y="75" width="34" height="7" rx="3.5" fill="#d8eefb"/>
+              <rect x="98" y="91" width="40" height="7" rx="3.5" fill="#d8eefb"/>
+              <rect x="98" y="107" width="28" height="7" rx="3.5" fill="#d8eefb"/>
+              <circle cx="139" cy="128" r="13" fill="#06b6d4" opacity="0.18"/>
+            </svg>
+            <span class="quick-label">文件资料</span>
+          </div>
+        </a>
+
+        <a class="quick-card" href="#localNotesBlock" data-quick-filter="notes">
+          <div class="quick-cover cover-local">
+            <svg viewBox="0 0 240 180" role="img" aria-label="随手记封面">
+              <ellipse cx="120" cy="151" rx="66" ry="11" fill="#8a6a16" opacity="0.13"/>
+              <path d="M82 70h66l-8 61a20 20 0 0 1-20 18h-10a20 20 0 0 1-20-18z" fill="#ffffff"/>
+              <path d="M148 84h11a17 17 0 0 1 0 34h-15" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+              <path d="M96 88h38" stroke="#f3d36b" stroke-width="7" stroke-linecap="round"/>
+              <path d="M99 106h31" stroke="#f3d36b" stroke-width="7" stroke-linecap="round"/>
+              <path d="M102 124h22" stroke="#f3d36b" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <span class="quick-label">本地随手记</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="toolbar" aria-label="搜索和筛选">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索标题、标签、摘要或正文…" autocomplete="off">
+          <span class="search-count" id="resultCount">共 0 条</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="内容筛选">
+          <button class="tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button class="tab" type="button" data-filter="notes" role="tab" aria-selected="false">笔记</button>
+          <button class="tab" type="button" data-filter="files" role="tab" aria-selected="false">文件</button>
+        </div>
+      </section>
+
+      <section class="block" id="repoNotesBlock">
+        <div class="block-head">
+          <div>
+            <h2>仓库笔记</h2>
+            <p class="block-desc">写在网站源码里的笔记，提交 GitHub 后所有人都能看到。</p>
+          </div>
+          <span class="count" id="repoCount">0</span>
+        </div>
+        <div class="grid" id="repoNotesGrid"></div>
+      </section>
+
+      <section class="block" id="localNotesBlock">
+        <div class="block-head">
+          <div>
+            <h2>本地随手记</h2>
+            <p class="block-desc">只保存在当前浏览器中，不会自动上传 GitHub；请定期导出备份。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn primary" id="newNoteBtn" type="button">新建笔记</button>
+            <button class="btn" id="exportBtn" type="button">导出 JSON</button>
+            <button class="btn" id="importBtn" type="button">导入 JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div class="grid" id="localNotesGrid"></div>
+      </section>
+
+      <section class="block" id="filesBlock">
+        <div class="block-head">
+          <div>
+            <h2>文件资料</h2>
+            <p class="block-desc">把文件放进 <code>files/</code> 文件夹，并在 <code>assets/js/data.js</code> 中登记。</p>
+          </div>
+          <span class="count" id="filesCount">0</span>
+        </div>
+        <div class="grid" id="filesGrid"></div>
+      </section>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>没有找到匹配内容</h3>
+        <p>换个关键词，或清空搜索条件试试。</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p id="footerText">个人档案网站 · 由静态 HTML / CSS / JavaScript 构建</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 笔记阅读弹窗 -->
+  <div class="modal" id="viewerModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h2 id="viewerTitle">笔记标题</h2>
+          <div class="meta" id="viewerMeta"></div>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body markdown" id="viewerBody"></div>
+    </div>
+  </div>
+
+  <!-- 本地笔记编辑弹窗 -->
+  <div class="modal" id="editorModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="modal-head">
+        <h2 id="editorTitle">新建笔记</h2>
+        <button class="icon-btn" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <form class="modal-body editor-form" id="noteForm">
+        <label>
+          <span>标题</span>
+          <input id="editTitle" type="text" required maxlength="120" placeholder="例如：GitHub Pages 部署步骤">
+        </label>
+        <label>
+          <span>标签（用英文逗号分隔）</span>
+          <input id="editTags" type="text" placeholder="例如：GitHub, 部署, 教程">
+        </label>
+        <label>
+          <span>正文（支持基础 Markdown）</span>
+          <textarea id="editContent" rows="14" placeholder="在这里写笔记…&#10;&#10;支持标题、列表、加粗、代码块和链接。"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn" type="button" data-close-modal>取消</button>
+          <button class="btn primary" type="submit">保存笔记</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
